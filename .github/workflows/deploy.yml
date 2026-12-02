@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest  # Используем GitHub-hosted runner с Ubuntu
 
     steps:
+      - uses: actions/checkout@v3
       - name: Сборка
         run: docker build -t ${{ secrets.DOCKER_USER }}/devops-node-starter:${{ github.sha }} .
 
